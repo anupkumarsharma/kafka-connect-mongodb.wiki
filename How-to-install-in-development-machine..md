@@ -23,28 +23,15 @@ converter.class=org.apache.kafka.connect.mongodb.converter.JsonStructConverter`
 If uri is provided, it reads uri else uses host and port to connect to mongo
 
 6. create kafka.properties
-
-`# These are defaults. This file just demonstrates how to override some settings.
-bootstrap.servers=localhost:9092
-
-# The converters specify the format of data in Kafka and how to translate it into Connect data. Every Connect user will
-# need to configure these based on the format they want their data in when loaded from or stored into Kafka
+`bootstrap.servers=localhost:9092
 key.converter=org.apache.kafka.connect.storage.StringConverter
 value.converter=org.apache.kafka.connect.storage.StringConverter
-
-# The internal converter used for offsets and config data is configurable and must be specified, but most users will
-# always want to use the built-in default. Offset and config data is never visible outside of Copcyat in this format.
 internal.key.converter=org.apache.kafka.connect.json.JsonConverter
 internal.value.converter=org.apache.kafka.connect.json.JsonConverter
 internal.key.converter.schemas.enable=true
 internal.value.converter.schemas.enable=true
-
 offset.storage.file.filename=/tmp/connect.offsets
-
-# Flush much faster than normal, which is useful for testing/debugging
 offset.flush.interval.ms=5000
-
-# Reload metadata faster too so consumer picks up new topics
 consumer.metadata.max.age.ms=10000`
 
 7. Run in standalone mode ./connect-standalone kafka.properties  mongoconnector.properties 
