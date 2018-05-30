@@ -24,7 +24,7 @@ If uri is provided, it reads uri else uses host and port to connect to mongo
 
 6. create kafka.properties
 
-` # These are defaults. This file just demonstrates how to override some settings.
+`# These are defaults. This file just demonstrates how to override some settings.
 bootstrap.servers=localhost:9092
 
 # The converters specify the format of data in Kafka and how to translate it into Connect data. Every Connect user will
@@ -45,7 +45,7 @@ offset.storage.file.filename=/tmp/connect.offsets
 offset.flush.interval.ms=5000
 
 # Reload metadata faster too so consumer picks up new topics
-consumer.metadata.max.age.ms=10000 `
+consumer.metadata.max.age.ms=10000`
 
 7. Run in standalone mode ./connect-standalone kafka.properties  mongoconnector.properties 
 
